@@ -1,0 +1,82 @@
+<h1>{{titulo}}</h1>
+
+<section class="form-container">
+  <h2>Ingrese la siguiente información</h2>
+
+  <div class="form-group">
+    <label>Nombre Completo:</label>
+    <input type="text" [(ngModel)]="nombreUsuario" name="nombre" placeholder="">
+  </div>
+
+  <div class="form-group">
+    <label>Código Estudiantil:</label>
+    <input type="number" [(ngModel)]="codigo" name="codigo">
+  </div>
+
+  <div class="form-group">
+    <label>Programa:</label>
+    <select [(ngModel)]="programa" name="programa">
+      <option value="">Seleccione</option>
+      <option value="Ingeniería Informatica">Ingeniería Informatica</option>
+      <option value="ANI">ANI</option>
+      <option value="Artes">Artes</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Semestre (1-10):</label>
+    <input type="number" [(ngModel)]="semestre" name="semestre" >
+  </div>
+
+  <div class="form-group">
+    <label>Correo:</label>
+    <input type="email" [(ngModel)]="correo" name="correo">
+  </div>
+
+  <div class="form-group">
+    <label>Financiación:</label>
+    <div>
+      <input type="radio" [(ngModel)]="tieneBeca" value="beca" name="financiacion"> Beca
+      <input type="radio" [(ngModel)]="tieneBeca" value="icetex" name="financiacion"> Icetex
+    </div>
+  </div>
+
+  
+    <div 
+  >
+</div>
+
+  <div class="form-group">
+    <label>Color favorito:</label>
+    <div>
+        <input type="radio" [(ngModel)]="colorFavorito" value="yellow" name="financiacion"> Amarillo
+        <input type="radio" [(ngModel)]="colorFavorito" value="blue" name="financiacion"> Azul
+        <input type="radio" [(ngModel)]="colorFavorito" value="red" name="financiacion"> Rojo
+        <input type="radio" [(ngModel)]="colorFavorito" value="white" name="financiacion"> Blanco
+        <input type="radio" [(ngModel)]="colorFavorito" value="green" name="financiacion"> Verde
+        <input type="radio" [(ngModel)]="colorFavorito" value="grey" name="financiacion"> Gris
+        <input type="radio" [(ngModel)]="colorFavorito" value="black" name="financiacion"> Negro
+    </div>
+  </div>
+
+  <div class="btn-group1">
+    <button [disabled]="!nombreUsuario() || !correo()" (click)="guardar()">Guardar</button>
+    <button (click)="limpiar()">Limpiar</button>
+  </div>
+<div class="contadores">
+  <p><strong>Veces guardado:</strong> {{contador()}}</p>
+  <p><strong>Estado:</strong> {{estado()}}</p>
+</div>
+</section>
+
+@if(nombreUsuario() && correoValido()){
+  <section class="vista-previa" 
+  [class.semestre-avanzado]="semestre() > 6">
+    <h2>Vista previa</h2>
+    <p>Hola, <strong>{{ nombreUsuario() }}, estudiante de {{programa()}}</strong></p>
+    <h3>Color favorito:</h3>
+    <div 
+       [style.backgroundColor]="colorFavorito()" style="width: 100%; height: 50px;">
+    </div>
+</section>
+}

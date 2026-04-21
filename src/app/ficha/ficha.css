@@ -1,0 +1,139 @@
+
+h1{
+    text-align: center;
+    font-size: 45px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+h2{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20PX;  
+    text-align: center;
+}
+:host {
+    display: block;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #E3575F;
+  }
+  
+  /* Contenedor principal */
+  .form-container {
+    background-color:#5EC5F0;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(1,2,4,0.5);
+  }
+  
+  /* Agrupador de campos */
+  .form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .form-group label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+    font-size: 20px;
+  }
+  
+  input, select {
+    padding: 10px;
+    border: 1px solid  #E20613;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+  
+  /* Botones */
+  .btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+  
+  button:not(:disabled) {
+    background-color: #007bff;
+    color: white;
+  }
+  
+  button:last-child{
+    background-color: #6c757d;
+  }
+  
+  /* Vista previa */
+  .vista-previa {
+    background-color: #007bff;
+    margin-top: 30px;
+    padding: 20px;
+    border: 2px dashed #007bff;
+    border-radius: 10px;
+  }
+  
+  .vista-previa.semestre-avanzado {
+    background-color: #ff009d;
+    margin-top: 30px;
+    padding: 20px;
+    border: 2px dashed #ff00b3;
+    border-radius: 10px;
+  }
+  /* Estilo personalizado para inputs de tipo radio */
+input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #000000;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+
+  }
+  
+  /* Estilo cuando el radio está seleccionado */
+  input[type="radio"]:checked {
+    border-color: #007bff;
+    background-color: #007bff;
+  }
+  
+  /* Agregar un pseudo-elemento para el círculo interior cuando está seleccionado */
+  input[type="radio"]:checked::after {
+    content: "";
+    display: flex;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin: 4px;
+    background-color: white;
+    position: absolute;
+    top: 30%;
+    left: 30%;
+    transform: translate(-50%, -50%);
+  }
+  
+  /* Opcional: cambiar el color del borde al pasar el mouse */
+  input[type="radio"]:hover {
+    border-color: #0056b3;
+  }
+.contadores{
+  background-color: #000000;
+}
+
+  
